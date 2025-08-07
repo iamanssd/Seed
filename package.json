@@ -1,0 +1,35 @@
+{
+  "name": "seed",
+  "version": "1.0.0",
+  "description": "```\r my-electron-app/\r ├── apps/\r │   ├── main/                             # Electron Main Process\r │   │   ├── src/\r │   │   │   ├── main.ts                   # Entry point for Electron\r │   │   │   ├── preload.ts                # Preload script for secure API bridging\r │   │   │   └── windows.ts                # Window creation logic\r │   │   └── tsconfig.json                # TS config for main process\r │   │\r │   └── renderer/                         # React Frontend\r │       ├── public/                      # Static assets (favicons, index.html)\r │       ├── src/\r │       │   ├── app/\r │       │   │   ├── App.tsx\r │       │   │   └── index.tsx            # React entry point\r │       │   ├── components/              # Reusable UI components\r │       │   ├── features/                # Feature-based structure\r │       │   ├── hooks/                   # Custom hooks\r │       │   ├── services/                # API or state managers\r │       │   ├── types/                   # Global TypeScript types\r │       │   └── utils/                   # Helper functions\r │       ├── vite.config.ts               # Vite config for renderer\r │       ├── tsconfig.json                # TS config for renderer\r │       └── index.html                   # HTML template for Vite\r │\r ├── dist/                                 # Production output\r │   ├── main/                             # Compiled Electron code\r │   └── renderer/                         # Vite build output\r │\r ├── scripts/                              # Build/deploy helpers\r │   └── build-electron.ts (optional)     # e.g., bundling or packaging script\r │\r ├── node_modules/                         # Installed dependencies (root)\r │\r ├── .gitignore\r ├── package.json                          # Root: contains scripts & deps\r ├── tsconfig.base.json                    # Shared TS config across all apps\r ├── README.md\r ```",
+  "main": "index.cjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "concurrently \"npm:renderer\" \"npm:main\"",
+    "renderer": "vite --config apps/renderer/vite.config.mts",
+    "main": "wait-on tcp:5173 && tsc -p apps/main && electron ./dist/main/main.js",
+    "build": "tsc -p apps/main && vite build --config apps/renderer/vite.config.mts",
+    "start": "electron ./dist/main/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.6",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.2",
+    "vite": "^4.5.2",
+    "wait-on": "^8.0.4"
+  },
+  "overrides": {
+    "vite": {
+      "esbuild": ">=0.25.0"
+    }
+  },
+  "dependencies": {
+    "react-dom": "^19.1.1"
+  }
+}
